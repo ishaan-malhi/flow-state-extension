@@ -1,0 +1,656 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #0a0a0a;
+  --color-surface: #141414;
+  --color-surface-2: #1c1c1c;
+  --color-border: #222222;
+  --color-border-2: #2e2e2e;
+  --color-accent: #ffffff;
+  --color-accent-subtle: rgba(255, 255, 255, 0.06);
+  --color-text: #f0f0f0;
+  --color-text-muted: #6b6b6b;
+  --color-text-faint: #333333;
+  --color-destructive: #ef4444;
+  --font-sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.7);
+}
+
+body {
+  width: 360px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hidden {
+  display: none !important;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-faint); }
+
+/* ─── Container ───────────────────────────────────────────────────────────── */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background 0.3s ease-out;
+}
+
+.container.active {
+  background: var(--color-surface);
+}
+
+body.active {
+  background: var(--color-surface);
+}
+
+.container.active .modal-overlay {
+  background: rgba(20, 20, 20, 0.97);
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  padding: 24px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  transition: color 0.1s;
+}
+
+.theme-btn:hover {
+  color: var(--color-text);
+}
+
+.icon-light { display: none; }
+.icon-dark  { display: block; }
+
+body.light .icon-light { display: block; }
+body.light .icon-dark  { display: none; }
+
+.pre-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 24px 12px;
+}
+
+.settings-link {
+  background: none;
+  border: none;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  letter-spacing: 0.05em;
+  padding: 0;
+  transition: color 0.1s;
+}
+
+.settings-link:hover {
+  color: var(--color-text);
+}
+
+/* ─── Main ────────────────────────────────────────────────────────────────── */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  gap: 18px;
+}
+
+/* ─── Status badge ────────────────────────────────────────────────────────── */
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-text-faint);
+  transition: background 0.4s ease-out;
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background: var(--color-text);
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3); }
+  50%       { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
+}
+
+.status-text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color 0.3s ease-out;
+}
+
+.status-text.active {
+  color: var(--color-text);
+}
+
+/* ─── Inactive content ────────────────────────────────────────────────────── */
+
+#inactiveContent {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.flow-heading {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.flow-duration {
+  color: var(--color-text-muted);
+  transition: color 0.2s;
+}
+
+.flow-duration.selected {
+  color: var(--color-text);
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  padding: 7px 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.1s, color 0.1s, background 0.1s;
+}
+
+.chip:hover {
+  border-color: var(--color-border-2);
+  color: var(--color-text);
+}
+
+.chip.selected {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--color-text);
+  background: var(--color-accent-subtle);
+}
+
+/* Custom duration inputs */
+
+.custom-input {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.time-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-field input {
+  width: 52px;
+  padding: 7px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+  transition: border-color 0.1s;
+}
+
+.time-field input::-webkit-outer-spin-button,
+.time-field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.time-field input:focus {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.time-unit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.time-sep {
+  font-size: 16px;
+  color: var(--color-border-2);
+  line-height: 1;
+}
+
+/* ─── Active content ──────────────────────────────────────────────────────── */
+
+#activeContent {
+  text-align: center;
+}
+
+.timer {
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -3px;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.timer-sub {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  min-height: 14px;
+}
+
+/* ─── Feedback messages ───────────────────────────────────────────────────── */
+
+.feedback-msg {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.feedback-msg.accent {
+  color: var(--color-text);
+}
+
+/* ─── CTA Button ──────────────────────────────────────────────────────────── */
+
+.cta-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: opacity 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.cta-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.cta-btn.end {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.cta-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* CTA icon states */
+.cta-play  { display: block; }
+.cta-pause { display: none; }
+
+.cta-btn.end .cta-play  { display: none; }
+.cta-btn.end .cta-pause { display: block; }
+
+.cta-btn:disabled .cta-play,
+.cta-btn:disabled .cta-pause { display: none; }
+
+/* ─── Beast Mode toggle ───────────────────────────────────────────────────── */
+
+.beast-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.beast-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
+  flex: 1;
+  transition: color 0.15s;
+}
+
+.beast-toggle.on .beast-label {
+  color: var(--color-text);
+}
+
+/* ─── Toggle switch ───────────────────────────────────────────────────────── */
+
+.toggle-btn {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle-btn.small {
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+.toggle-btn.on {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.toggle-btn::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.toggle-btn.small::after {
+  width: 10px;
+  height: 10px;
+}
+
+.toggle-btn.on::after {
+  background: var(--color-bg);
+  transform: translateX(16px);
+}
+
+.toggle-btn.small.on::after {
+  transform: translateX(12px);
+}
+
+/* Beast Mode toggle: emoji inside, visible only when on */
+#beastModeToggle::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 9px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#beastModeToggle.on::before {
+  content: '💪';
+  opacity: 1;
+}
+
+#beastModeToggle.on::after {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.toggle-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+
+.stat.clickable {
+  cursor: pointer;
+}
+
+.stat.clickable:hover .stat-value {
+  color: var(--color-text);
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+  transition: color 0.1s;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--color-border);
+}
+
+/* ─── Friction Modal ──────────────────────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-overlay.visible {
+  display: flex;
+}
+
+.modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  width: 100%;
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.modal-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-cancel {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.1s, color 0.1s;
+}
+
+.modal-cancel:hover {
+  border-color: var(--color-border-2);
+  color: var(--color-text);
+}
+
+.modal-confirm {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: opacity 0.1s;
+}
+
+.modal-confirm:hover {
+  opacity: 0.85;
+}
+
+/* ─── Light mode overrides ────────────────────────────────────────────────── */
+
+body.light {
+  --color-bg: #f8f8f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f0f0;
+  --color-border: #e5e5e5;
+  --color-border-2: #d4d4d4;
+  --color-accent: #111111;
+  --color-accent-subtle: rgba(0, 0, 0, 0.06);
+  --color-text: #111111;
+  --color-text-muted: #888888;
+  --color-text-faint: #cccccc;
+}
+
+body.light.active {
+  background: var(--color-surface);
+}
+
+body.light .container.active {
+  background: var(--color-surface);
+}
+
+body.light .modal-overlay {
+  background: rgba(248, 248, 248, 0.97);
+}
+
+body.light .status-dot.active {
+  animation: dot-pulse-light 2.4s ease-in-out infinite;
+}
+
+@keyframes dot-pulse-light {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.25); }
+  50%       { box-shadow: 0 0 0 5px rgba(0, 0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

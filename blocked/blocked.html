@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow State — Blocked</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="container">
+    <p class="eyebrow">Blocked</p>
+    <h1 class="site-name" id="siteName">—</h1>
+    <p class="tagline">Eyes on the prize, Ishaan. You're in flow state.</p>
+
+    <div class="session-block">
+      <div class="session-time" id="sessionTime">—</div>
+      <div class="session-label" id="sessionLabel"></div>
+    </div>
+
+    <p class="attempts-line">
+      <span id="attemptCount">—</span> attempts blocked today
+    </p>
+
+    <p class="hint" id="hint">End your session from the extension to continue.</p>
+    <button class="continue-btn hidden" id="continueBtn">Continue to site</button>
+  </div>
+
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flow State — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Flow State</h1>
+      <p class="tagline">Protect your deep work.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="sites">Blocked Sites</button>
+      <button class="tab" data-tab="schedules">Schedules</button>
+      <button class="tab" data-tab="stats">Stats</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <!-- ─── Blocked Sites ─────────────────────────────────────────────────── -->
+    <section class="panel active" id="panel-sites">
+      <div class="section-header">
+        <h2>Blocked Sites</h2>
+        <p class="section-sub">Add hostnames to block during sessions. Toggle to temporarily allow a site without removing it.</p>
+      </div>
+
+      <div class="session-notice hidden" id="sessionNotice">
+        A session is active — sites cannot be removed.
+      </div>
+      <div class="session-notice beast hidden" id="beastNotice">
+        Beast Mode is active — sites cannot be modified.
+      </div>
+
+      <div class="add-row">
+        <input type="text" id="siteInput" placeholder="e.g. reddit.com" autocomplete="off" spellcheck="false">
+        <button class="add-btn" id="addSiteBtn">Add</button>
+      </div>
+      <ul class="site-list" id="siteList"></ul>
+    </section>
+
+    <!-- ─── Schedules ─────────────────────────────────────────────────────── -->
+    <section class="panel" id="panel-schedules">
+      <div class="section-header">
+        <h2>Schedules</h2>
+        <p class="section-sub">Recurring sessions that activate automatically.</p>
+      </div>
+
+      <button class="add-schedule-btn" id="addScheduleBtn">+ New Schedule</button>
+
+      <div class="schedule-form" id="scheduleForm">
+        <div class="form-row">
+          <label>Label</label>
+          <input type="text" id="schedLabel" placeholder="Morning Focus">
+        </div>
+        <div class="form-row two-col">
+          <div>
+            <label>Start time</label>
+            <input type="time" id="schedStart">
+          </div>
+          <div>
+            <label>Duration (minutes)</label>
+            <input type="number" id="schedDuration" min="15" max="480" placeholder="90">
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Repeat on</label>
+          <div class="day-picker">
+            <label class="day-check"><input type="checkbox" value="mon"> Mon</label>
+            <label class="day-check"><input type="checkbox" value="tue"> Tue</label>
+            <label class="day-check"><input type="checkbox" value="wed"> Wed</label>
+            <label class="day-check"><input type="checkbox" value="thu"> Thu</label>
+            <label class="day-check"><input type="checkbox" value="fri"> Fri</label>
+            <label class="day-check"><input type="checkbox" value="sat"> Sat</label>
+            <label class="day-check"><input type="checkbox" value="sun"> Sun</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Beast Mode</label>
+          <label class="day-check" style="margin-top: 8px;">
+            <input type="checkbox" id="schedBeastMode">
+            Lock session — cannot be ended early
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="cancel-btn" id="cancelSchedule">Cancel</button>
+          <button class="save-btn" id="saveSchedule">Save</button>
+        </div>
+      </div>
+
+      <ul class="schedule-list" id="scheduleList"></ul>
+    </section>
+
+    <!-- ─── Stats ─────────────────────────────────────────────────────────── -->
+    <section class="panel" id="panel-stats">
+      <div class="section-header">
+        <h2>Stats</h2>
+        <p class="section-sub">Your focus record.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card large">
+          <div class="stat-card-value accent" id="statsStreak">0</div>
+          <div class="stat-card-label">Day Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statsTotalHours">0h</div>
+          <div class="stat-card-label">Total Protected</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statsLongest">0</div>
+          <div class="stat-card-label">Longest Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statsCompleted">0</div>
+          <div class="stat-card-label">Sessions Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statsEarly">0</div>
+          <div class="stat-card-label">Ended Early</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value" id="statsAttempts">0</div>
+          <div class="stat-card-label">All-time Blocked</div>
+        </div>
+      </div>
+
+      <div class="sparkline-section">
+        <h3>Last 7 days — protected time</h3>
+        <div class="sparkline" id="sparkline"></div>
+      </div>
+    </section>
+
+    <!-- ─── Settings ──────────────────────────────────────────────────────── -->
+    <section class="panel" id="panel-settings">
+      <div class="section-header">
+        <h2>Settings</h2>
+        <p class="section-sub">Configure Flow State.</p>
+      </div>
+
+      <div class="setting-card">
+        <div class="setting-info">
+          <div class="setting-label">Weekly Email Report</div>
+          <div class="setting-desc">Every Sunday at 8 AM, opens a pre-filled Gmail compose with your weekly stats — streak, protected time, early ends, and a 7-day breakdown.</div>
+          <input type="email" class="report-email-input" id="reportEmailInput" placeholder="your@email.com" autocomplete="email">
+          <button class="send-now-btn" id="sendReportNow">Send now ↗</button>
+        </div>
+        <button class="toggle-btn" id="emailReportToggle" title="Toggle Weekly Report"></button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
